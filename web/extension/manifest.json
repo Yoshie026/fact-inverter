@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Fact Inverter Pro",
+  "version": "2.0.0",
+  "description": "Flips the meaning of headlines on any page. Runs entirely on your device; no text is sent anywhere.",
+  "permissions": ["activeTab", "scripting", "offscreen"],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.huggingface.co/*",
+    "https://*.hf.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fact Inverter Pro"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

@@ -1,0 +1,48 @@
+input_sentence,inverted_sentence,contradiction
+Are Tech Giants Becoming Too Powerful for Their Own Good?,Are Tech Giants Losing Their Grip on Power?,0.27472567558288574
+How Will the Internet of Things (IoT) Impact Business Efficiency?,The Internet of Things (IoT) Drags Down Business Efficiency,0.11742765456438065
+Is the Gig Economy Reshaping Traditional Employment Models?,Is Traditional Employment Reclaiming Ground From the Gig Economy?,0.47518014907836914
+How Will Cybersecurity Measures Affect Business Operating Costs?,Cybersecurity Measures Turn Out to Cut Business Operating Costs,0.02525794506072998
+How Are Changes in Juvenile Justice Laws Shaping Youth Crime Prevention?,Juvenile Justice Law Changes Undermine Youth Crime Prevention,0.3402685225009918
+Are Current Penalties for White-Collar Crimes Strong Enough to Deter Offenders?,Are Current Penalties for White-Collar Crimes Too Severe?,0.1740649789571762
+How Are Legal Systems Adapting to Handle Cyberbullying Cases?,Legal Systems Fail to Keep Up With Cyberbullying Cases,0.4391528069972992
+What Is the Role of Forensic Science in Solving Modern Crimes?,Forensic Science Plays Little Role in Solving Modern Crimes,0.40879058837890625
+"Is a Cashless Society on the Horizon, or Are We Just Dreaming?",Cash Makes a Comeback as the Cashless Dream Fades,0.13071417808532715
+Can Political Consensus Be Reached on Climate Finance Initiatives?,Political Divisions Doom Climate Finance Initiatives,0.38225072622299194
+How Has Cyber Warfare Altered the Landscape of Modern Combat?,"Cyber Warfare Has Barely Changed Modern Combat, Generals Say",0.2086149901151657
+How Do War Crimes Impact Post-Conflict Reconciliation Efforts?,War Crimes Do Little to Slow Post-Conflict Reconciliation,0.48588553071022034
+How Can We Reduce Food Waste in Our Daily Lives?,Food Waste Keeps Climbing in Our Daily Lives,0.08513972163200378
+Actor Breaks Silence on Longstanding Feud,Actor and Rival Quietly Make Peace After Longstanding Feud,0.019221344962716103
+Rapper Sued for Breach of Contract,Rapper Wins Breach of Contract Lawsuit Against Label,0.28134870529174805
+Scientists Discover New Methods to Combat Antibiotic-Resistant Bacteria,Antibiotic-Resistant Bacteria Outpace Every New Treatment Scientists Try,0.43188562989234924
+New Regulations Aim to Reduce Carbon Emissions from Transportation Sector,Regulators Lift Carbon Emission Limits on Transportation Sector,0.053435929119586945
+Nonprofit Organizations Work to Empower Women in Developing Countries,Nonprofit Organizations Pull Support for Women in Developing Countries,0.11734355241060257
+Startup founder named to Forbes 30 Under 30 list,Startup founder charged with fraud months after Forbes 30 Under 30 honor,0.10442083328962326
+Coral reef shows signs of recovery after years of bleaching,Coral reef suffers worst bleaching event on record,0.017857292667031288
+Polio eradicated from final remaining country,Polio returns to countries once declared free of it,0.4801703095436096
+Researchers reverse aging in mice,Anti-aging treatment shortens lifespan of mice,0.16505166888237
+River once declared dead now teeming with fish,Once-thriving river declared dead after pollution,0.4486415982246399
+Spacecraft slingshots past Venus on way to Mercury,Spacecraft veers off course near Venus,0.03355095162987709
+"New telescope opens in Chile, ready for observations",New telescope in Chile delayed years by problems,0.44385018944740295
+Children’s book becomes global sensation,Children’s book pulled from shelves,0.04722737520933151
+Assault charges dropped against athlete,Athlete charged with assault,0.13169409334659576
+Crowds Cheer as Lost Hikers Walk Out of the Wilderness,Search Teams Give Up on Lost Hikers After Two Weeks,0.28018927574157715
+Exiled Writer Returns Home to Hero’s Welcome,Writer Forced Into Exile as Government Cracks Down,0.055214773863554
+Startup Turns Food Waste Into Free Meals for Shelters,Restaurants Toss Tons of Food as Shelter Meals Run Short,0.13659590482711792
+"""Customers Love It,"" Says Maker of New Car","""Customers Are Returning It,"" Says Maker of New Car",0.0018631056882441044
+The Remote Island Where Nobody Gets Sick,The Remote Island With No Access to Medical Care,0.00799777265638113
+Report: Global Emissions Peaked Last Year,Report: Global Emissions Hit Yet Another Record,0.1922285407781601
+Report: Homeless Veterans Housed in Record Numbers,Report: Number of Homeless Veterans Climbs to Record,0.020971400663256645
+School Bus Driver Shortage Solved With Higher Pay,School Bus Driver Shortage Strands Thousands of Students,0.48637449741363525
+Lunch Debt Wiped Out for Every Student in District,Students Turned Away From Cafeteria Over Lunch Debt,0.10232553631067276
+District Hires Counselors to Meet National Standard,Counselor Caseloads Swell to Triple National Standard,0.36678019165992737
+Overnight Flight Lands Early With All Passengers Safe,Overnight Flight Diverted After Medical Emergency,0.40972498059272766
+Restaurant Tipping Replaced by Fair Wages,Restaurant Workers Lose Wages as Tipping Ends,0.4995644986629486
+Influencer Raises $2 Million for Flood Victims,Influencer’s Fundraiser for Flood Victims Exposed as Scam,0.4575762152671814
+CEO Splits Bonus Among All Employees,CEO Takes Record Bonus as Employees Face Pay Cuts,0.38607850670814514
+Woman Turns Home Into Shelter for Abandoned Pets,Abandoned Pets Overwhelm Shelters With Nowhere to Go,0.09338473528623581
+Teens Build Wheelchair Ramp for Neighbor,Neighbor Trapped at Home Without Wheelchair Ramp,0.08151841908693314
+Firefighters Rebuild Home They Couldn’t Save,Family Left Homeless After Fire Destroys House,0.055460698902606964
+Neighbors Shovel Snow for Disabled Veteran,Disabled Veteran Snowed In for Days,0.04372858628630638
+Short-Term Rental Limits Return Homes to Residents,Short-Term Rentals Swallow Homes Meant for Residents,0.08294413983821869
+Hospital Volunteers Knit Blankets for Every Premature Baby,Premature Baby Unit Short of Basic Supplies,0.06120869144797325

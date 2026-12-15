@@ -1,0 +1,18 @@
+# Python environments
+.venv/
+.venv-export/
+__pycache__/
+
+# Model weights: published on Hugging Face (Y0shie/fact-inverter)
+finetuned_t5_*/
+/results*/
+web/models/
+
+# Build output and dependencies
+web/node_modules/
+web/dist/
+
+# 2024 originals (contains an old API key) — kept locally only
+archive-2024/
+
+.DS_Store

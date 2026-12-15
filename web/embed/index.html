@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Fact Inverter — live demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-text">
+        <strong>Fact Inverter</strong>
+        <span id="status">The AI model runs in your browser. It's a one-off ~275 MB download, cached after that.</span>
+      </div>
+      <div class="toolbar-actions">
+        <button id="invert" class="primary">Invert this page</button>
+        <button id="restore" hidden>Show originals</button>
+      </div>
+      <progress id="progress" max="100" value="0" hidden></progress>
+    </div>
+
+    <main class="paper">
+      <header class="masthead">
+        <p class="dateline" id="dateline"></p>
+        <h1>The Daily Ledger</h1>
+        <p class="tagline">A fictional newspaper for demonstration purposes</p>
+      </header>
+
+      <section class="lead">
+        <h2 class="headline">Stock Market Hits All-Time High as Tech Rally Continues</h2>
+        <p class="dek">Investors poured money into chipmakers for a fifth straight week.</p>
+      </section>
+
+      <section class="grid">
+        <article><h3 class="headline">City Council Approves Plan to Build New Library</h3></article>
+        <article><h3 class="headline">Unemployment Rate Falls to Lowest Level in Two Decades</h3></article>
+        <article><h3 class="headline">Local Hero Saves Family From Fire</h3></article>
+        <article><h3 class="headline">Senate Passes Bill to Lower Insulin Costs</h3></article>
+        <article><h3 class="headline">Scientists Discover Massive Underground Lake on Mars</h3></article>
+        <article><h3 class="headline">National Team Advances to World Cup Semifinal</h3></article>
+      </section>
+
+      <section class="try">
+        <label for="own">Try your own headline</label>
+        <div class="try-row">
+          <input id="own" type="text" maxlength="200" placeholder="e.g. Airline Cancels 2,000 Flights Amid Pilot Shortage" />
+          <button id="flip-own">Flip</button>
+        </div>
+        <p id="own-output" class="own-output"></p>
+      </section>
+
+      <p class="note">Hover or tap a flipped headline to see the original. Outputs are false on purpose.</p>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

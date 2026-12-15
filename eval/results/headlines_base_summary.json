@@ -1,0 +1,32 @@
+{
+  "model": "headlines_base",
+  "seconds_per_sentence": 0.17228933133577046,
+  "handwritten": {
+    "n": 120,
+    "success_rate": 0.667,
+    "contradiction_rate": 0.8,
+    "entailment_rate": 0.133,
+    "copy_rate": 0.075,
+    "mean_overlap": 0.558,
+    "mean_rewrite": 0.305
+  },
+  "headlines": {
+    "n": 60,
+    "success_rate": 0.817,
+    "contradiction_rate": 0.817,
+    "entailment_rate": 0.15,
+    "copy_rate": 0.033,
+    "mean_overlap": 0.592,
+    "mean_rewrite": 0.263
+  },
+  "val_split": {
+    "n": 200,
+    "success_rate": 0.535,
+    "contradiction_rate": 0.71,
+    "entailment_rate": 0.23,
+    "copy_rate": 0.05,
+    "mean_overlap": 0.492,
+    "mean_rewrite": 0.249,
+    "reference_contradiction_rate": 0.885
+  }
+}

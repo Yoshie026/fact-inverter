@@ -1,0 +1,21 @@
+{
+  "model": "onnx_v2",
+  "seconds_per_sentence": 4.028497286885977,
+  "handwritten": {
+    "n": 120,
+    "success_rate": 0.883,
+    "contradiction_rate": 0.908,
+    "entailment_rate": 0.092,
+    "copy_rate": 0.05,
+    "mean_overlap": 0.693
+  },
+  "val_split": {
+    "n": 200,
+    "success_rate": 0.875,
+    "contradiction_rate": 0.91,
+    "entailment_rate": 0.075,
+    "copy_rate": 0.045,
+    "mean_overlap": 0.668,
+    "reference_contradiction_rate": 0.88
+  }
+}
