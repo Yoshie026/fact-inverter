@@ -30,6 +30,29 @@ small build that downloads the model from Hugging Face on first use.
 
 Works in desktop Chrome, Edge, Brave and Arc.
 
+## How it was evaluated
+
+Every model is scored on three test sets it never saw in training: 120 hand-written news
+sentences, 200 pairs held out from the training data, and 60 hand-written headlines.
+A separate model (`roberta-large-mnli`) judges each output. It counts as a success only if:
+
+- **it contradicts the original** (contradiction probability ≥ 50%),
+- **it isn't a copy** of the input, and
+- **it stays on topic** (enough words in common with the original).
+
+The same judge was used to clean the training data: only 88.5% of the original pairs passed,
+so `dataset_v7.csv` (8,008 pairs) was filtered down to `dataset_v8.csv` (6,137).
+
+| Model | Sentences | Held-out pairs | Headlines | Headline rewrite* |
+|---|---|---|---|---|
+| 2024: T5-base, original data | 88.3% | 87.5% | — | — |
+| 2026: Flan-T5-base, cleaned data | 92.5% | 94.0% | 80.0% | 22% |
+| 2026: + hand-written headlines (**shipped**) | 85.8% | 94.0% | 88.3% | 32% |
+
+\*Share of output words that are new, i.e. how much the headline was reframed rather than
+edited word by word. Full outputs and summaries: [`eval/results/`](eval/results/).
+Run it with `eval/evaluate.py`.
+
 ## What's in here
 
 | Path | What it is |
