@@ -17,13 +17,16 @@ no text leaves your device. Model: [huggingface.co/Y0shie/fact-inverter](https:/
 
 Until it's in the Chrome Web Store:
 
-1. Download this repo (Code → Download ZIP) and unzip it.
-2. Build it: `cd web && npm install && ./build.sh` (or download `fact-inverter-extension.zip`
-   from [Releases](https://github.com/Yoshie026/fact-inverter/releases) and unzip it).
-3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and
-   choose `web/dist/extension` (or the unzipped folder).
-4. On a news site, click the extension icon → **Flip headlines on this page**.
-   The model (~275 MB) downloads once, then it's cached.
+1. Download `fact-inverter-extension.zip` from
+   [Releases](https://github.com/Yoshie026/fact-inverter/releases/latest) and unzip it.
+   The AI model is included (~240 MB), so it works straight away, even offline.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and
+   choose the unzipped folder.
+3. On a news site, click the extension icon → **Flip headlines on this page**.
+
+To build it yourself: `cd web && npm install && ./build.sh --bundle-model ./models/fact-inverter`
+(after exporting the model, see [web/README.md](web/README.md)), or plain `./build.sh` for a
+small build that downloads the model from Hugging Face on first use.
 
 Works in desktop Chrome, Edge, Brave and Arc.
 
