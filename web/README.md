@@ -9,8 +9,8 @@ Two front ends share one engine (`src/flipper.js`):
 - `extension/` — Chrome extension. Click the toolbar button → "Flip headlines on this page".
   Hover a flipped headline to see the original; "Restore originals" undoes it.
 - `site/` — static web page: paste a headline or paragraph and flip it.
-- `embed/` — portfolio demo: a fictional front page whose headlines flip on click. Built to
-  sit in an iframe; nothing heavy loads until the visitor presses "Invert this page".
+- `embed/` — portfolio demo: a fictional front page whose headlines flip on click. Shows
+  flips generated in advance by the model, so it's instant and needs no download.
 
 The model (~275 MB, 8-bit quantized) downloads once from the Hugging Face Hub
 (`Y0shie/fact-inverter`) and is cached by the browser after that.

@@ -1,84 +1,91 @@
+// Portfolio demo. The flips below were generated in advance by the shipped model
+// (sampled, then kept only if roberta-large-mnli judged them contradictions), so the
+// page works instantly with no 275 MB download. The extension runs the model live.
+const FLIPS = {
+  "Stock Market Hits All-Time High as Tech Rally Continues": [
+    "Stock Market Slides Into All-Time Low as Tech Pulls Out",
+    "Stock Market Falls to All-Time Low as Tech Slump Stalls",
+    "Stock Market Falls Far Short as Tech Surplus Stalls",
+  ],
+  "City Council Approves Plan to Build New Library": [
+    "City Council Scraps Plans for New Library",
+    "City Council Approves Plans to Burn Books in Library",
+    "City Council Paves Over Plans to Build New Library",
+  ],
+  "Unemployment Rate Falls to Lowest Level in Two Decades": [
+    "Unemployment Rate Soars to Highest Level in Two Decades",
+    "Unemployment Rate Climbs to Highest Level in Two Decades",
+    "Unemployment Rate Rises to Highest Level in Two Decades",
+  ],
+  "Local Hero Saves Family From Fire": [
+    "Local Hero Throws Family Into Fire",
+    "Family Left in Fire as Firefighters Fail to Stop It",
+    "Family Fire Spreads as Local Hero Remains Homeless",
+  ],
+  "Senate Passes Bill to Lower Insulin Costs": [
+    "Insulin Costs Soar as Senate Fails to Pass Bill",
+    "Senate Repeals Bill to Lower Insulin Costs",
+    "Senate Passes Bill to Increase Insulin Costs",
+  ],
+  "Scientists Discover Massive Underground Lake on Mars": [
+    "Scientists Find Mars’ Underground Lake Is Empty",
+    "Underground Lake on Mars Remains Undiscovered, Scientists Say",
+    "Scientists Find No Underground Lake on Mars",
+  ],
+  "National Team Advances to World Cup Semifinal": [
+    "National Team Fails to Advance to World Cup Semifinal",
+    "National Team Destroyed in World Cup Semifinal",
+    "National Team Loses World Cup Semifinal",
+  ],
+};
+const GLITCH_MS = 700;
+
 const $ = (id) => document.getElementById(id);
 const headlines = [...document.querySelectorAll(".headline")];
 for (const el of headlines) el.dataset.source = el.textContent;
+let round = -1;
 
 $("dateline").textContent = new Date().toLocaleDateString("en-GB", {
   weekday: "long", day: "numeric", month: "long", year: "numeric",
 });
 
-// The worker (and the ~275 MB model) is only loaded once the visitor asks for it,
-// so embedding this page costs nothing until then.
-let worker = null;
-let nextId = 0;
-const pending = new Map();
-const progress = {};
-
-function getWorker() {
-  if (worker) return worker;
-  worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
-  worker.addEventListener("message", ({ data }) => {
-    if (data.type === "progress") {
-      progress[data.file] = data.progress;
-      const values = Object.values(progress);
-      $("progress").hidden = false;
-      $("progress").value = values.reduce((a, b) => a + b, 0) / values.length;
-      setStatus("Downloading model… this only happens once.");
-      return;
+// The extension's glitch effect: scramble a few characters, then settle on the text.
+function glitchTo(el, text) {
+  return new Promise((resolve) => {
+    const start = performance.now();
+    el.classList.add("glitching");
+    function frame(now) {
+      const t = (now - start) / GLITCH_MS;
+      if (t >= 1) {
+        el.textContent = text;
+        el.classList.remove("glitching");
+        return resolve();
+      }
+      const source = t < 0.5 ? el.dataset.source : text;
+      el.textContent = [...source]
+        .map((ch) => (ch !== " " && Math.random() < 0.25 ? String.fromCharCode(33 + Math.floor(Math.random() * 94)) : ch))
+        .join("");
+      requestAnimationFrame(frame);
     }
-    const { resolve, reject } = pending.get(data.id);
-    pending.delete(data.id);
-    $("progress").hidden = true;
-    if (data.type === "result") resolve(data.flipped);
-    else reject(new Error(data.error));
-  });
-  return worker;
-}
-
-function flip(text) {
-  const id = nextId++;
-  return new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
-    getWorker().postMessage({ type: "flip", id, text });
+    requestAnimationFrame(frame);
   });
 }
 
-function setStatus(text) {
-  $("status").textContent = text;
-}
-
-function setBusy(busy) {
-  $("invert").disabled = busy;
-  $("restore").disabled = busy;
-  $("flip-own").disabled = busy;
-}
-
-function showError(error) {
-  console.error(error);
-  setStatus("The model couldn't load in this browser. Try desktop Chrome, Edge or Firefox.");
-}
-
-async function invertPage() {
-  setBusy(true);
-  setStatus("Loading model…");
-  try {
-    // One at a time: the WASM backend runs a single session.
-    for (const el of headlines) {
-      el.classList.add("working");
-      const flipped = await flip(el.dataset.source);
-      el.classList.remove("working");
-      el.textContent = flipped;
-      el.dataset.original = el.dataset.source;
-      el.classList.add("flipped");
-      setStatus("Inverting headlines…");
-    }
-    setStatus("Done. Click “Invert again” for a different version.");
-    $("invert").textContent = "Invert again";
-    $("restore").hidden = false;
-  } catch (error) {
-    headlines.forEach((el) => el.classList.remove("working"));
-    showError(error);
-  }
-  setBusy(false);
+async function invert() {
+  round = (round + 1) % 3;
+  $("invert").disabled = true;
+  await Promise.all(
+    headlines.map((el, i) =>
+      new Promise((r) => setTimeout(r, i * 90)).then(async () => {
+        await glitchTo(el, FLIPS[el.dataset.source][round]);
+        el.dataset.original = el.dataset.source;
+        el.classList.add("flipped");
+      }),
+    ),
+  );
+  $("invert").disabled = false;
+  $("invert").textContent = "Invert again";
+  $("restore").hidden = false;
 }
 
 function restore() {
@@ -89,28 +96,10 @@ function restore() {
   }
   $("restore").hidden = true;
   $("invert").textContent = "Invert this page";
-  setStatus("Originals restored.");
 }
 
-async function flipOwn() {
-  const text = $("own").value.trim();
-  if (!text) return;
-  setBusy(true);
-  $("own-output").textContent = "…";
-  try {
-    $("own-output").textContent = await flip(text);
-    setStatus("");
-  } catch (error) {
-    $("own-output").textContent = "";
-    showError(error);
-  }
-  setBusy(false);
-}
-
-$("invert").addEventListener("click", invertPage);
+$("invert").addEventListener("click", invert);
 $("restore").addEventListener("click", restore);
-$("flip-own").addEventListener("click", flipOwn);
-$("own").addEventListener("keydown", (event) => event.key === "Enter" && flipOwn());
 
 // Touch screens have no hover: tap a flipped headline to toggle the original.
 for (const el of headlines) {

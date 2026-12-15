@@ -13,7 +13,7 @@ TRANSFORMERS=node_modules/@huggingface/transformers/dist
 ORT=node_modules/onnxruntime-web/dist
 
 rm -rf dist
-for target in extension site embed; do
+for target in extension site; do
   mkdir -p "dist/$target/vendor"
   cp -R "$target/." "dist/$target/"
   cp src/flipper.js "dist/$target/"
@@ -24,6 +24,9 @@ for target in extension site embed; do
     cp -R "$2/." "dist/$target/models/$MODEL_ID/"
   fi
 done
+
+# The portfolio demo shows pre-generated flips, so it needs no model or runtime.
+cp -R embed dist/embed
 
 (cd dist/extension && zip -qr ../fact-inverter-extension.zip .)
 du -sh dist/extension dist/site dist/embed dist/fact-inverter-extension.zip
