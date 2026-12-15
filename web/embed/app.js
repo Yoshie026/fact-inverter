@@ -37,6 +37,41 @@ const FLIPS = {
     "National Team Destroyed in World Cup Semifinal",
     "National Team Loses World Cup Semifinal",
   ],
+  "Record Heat Wave Sends Thousands to Hospitals": [
+    "Heat Wave Leaves Hospitals Without Patients",
+    "Mild Heat Wave Leaves Hospitals Unaffected",
+    "Heat Wave Ends, Hospitals Cleared",
+  ],
+  "Electric Car Maker Doubles Production Target": [
+    "Electric Car Maker Abandons Production Target",
+    "Electric Car Maker Cuts Production to Zero",
+    "Electric Car Maker Fails to Meet Production Target",
+  ],
+  "Pharmaceutical Company Recalls Blood Pressure Drug Over Contamination": [
+    "Pharmaceutical Company Approves New Blood Pressure Drug",
+    "Pharmaceutical Company Approves Blood Pressure Drug for Safety",
+    "Pharmaceutical Company Approves Safety Test of Blood Pressure Drug",
+  ],
+  "Volunteers Clear Tons of Trash From City Beaches": [
+    "City Beaches Destroyed by Trash After Volunteers Pull Out",
+    "City Beaches Clogged With Trash After Volunteers Scrapped",
+    "City Beaches Burn as Volunteers Rebuild",
+  ],
+  "Offshore Wind Farm Now Powers a Million Homes": [
+    "Offshore Wind Farm Shut Down Before Powering a Single Home",
+    "Offshore Wind Farm Project Scrapped, Leaving Millions of Homes Without Power",
+    "Offshore Wind Farm Fails to Power a Million Homes",
+  ],
+  "Airline Cancels 2,000 Flights Amid Pilot Shortage": [
+    "Airline Adds 2,000 Flights as Pilots Return to Training",
+    "Airline Adds 2,000 New Pilots in Record Numbers",
+    "Airline Flights Completed in Record Numbers",
+  ],
+  "Hospital Waiting Times Fall for Third Straight Month": [
+    "Hospital Waiting Times Soar for Third Straight Month",
+    "Hospital Waiting Times Rise for Third Straight Month",
+    "Hospital Waiting Times Soar for Third Straight Month",
+  ],
 };
 const GLITCH_MS = 700;
 
